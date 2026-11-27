@@ -28,8 +28,13 @@ pygame.display.set_caption('Flappy Bird')
 bg_img = pygame.image.load('assets/bg.png')
 ground = pygame.image.load('assets/ground.png')
 
-def display_text():
-    pass
+text_font = pygame.font.SysFont("applesdgothicneo", 40)
+winning_font = pygame.font.SysFont("charter", 55)
+
+def display_text(text, font, color, x, y):
+    text_to_display = font.render(text, True, color)
+    screen.blit(text_to_display, (x, y))
+    
 
 class Pipe(pygame.sprite.Sprite):
     def __init__(self, x, y, position):
@@ -109,6 +114,8 @@ while True:
     bird_group.draw(screen)
     bird_group.update()
     screen.blit(ground, (ground_x,600))
+    display_text(str(score), text_font, 'black', 20, 20)
+    
 
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
@@ -123,6 +130,7 @@ while True:
 
     if bird.rect.top < 0 or pygame.sprite.groupcollide(bird_group, pipe_group, False, False):
         game_over = True
+        
 
     #updating score
     if len(pipe_group) > 0:
@@ -134,9 +142,6 @@ while True:
             if bird_group.sprites()[0].rect.left > pipe_group.sprites()[0].rect.right:
                 score += 1
                 pipe_pass = False
-
-    
-
             
     if flying == True and game_over == False:
         #ground scroll
@@ -155,6 +160,9 @@ while True:
             last_pipe = time_now
         pipe_group.update() 
 
+    if game_over == True:
+        screen.fill('black')
+        display_text(f"Game Over, your score was:{str(score)}", winning_font, 'white', 50, 300)
 
     pygame.display.update()
 
